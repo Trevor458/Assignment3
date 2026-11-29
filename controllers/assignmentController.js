@@ -101,7 +101,7 @@ exports.home = async (req, res, next) => {
       .limit(4)
       .lean();
     res.render('home', {
-      title: 'Dueline',
+      title: 'AssTrack',
       active: 'home',
       upcoming: docs.map((d) => decorate(d, today))
     });

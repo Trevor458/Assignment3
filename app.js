@@ -17,7 +17,7 @@ app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((req, res, next) => {
-  res.locals.title = 'Dueline';
+  res.locals.title = 'AssTrack';
   res.locals.active = '';
   next();
 });
@@ -48,5 +48,5 @@ app.use((err, req, res, next) => {
 
 var PORT = process.env.PORT || 3000;
 connectDB().then(() => {
-  app.listen(PORT, () => console.log(`Dueline running on port ${PORT}`));
+  app.listen(PORT, () => console.log(`AssTrack running on port ${PORT}`));
 });
