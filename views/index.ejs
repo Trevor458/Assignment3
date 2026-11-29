@@ -1,0 +1,122 @@
+<%- include('partials/header') %>
+
+<div class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+  <div>
+    <h1>Assignments</h1>
+    <p class="text-muted mb-0">Unfinished work first, soonest deadline on top.</p>
+  </div>
+  <a class="btn btn-ink" href="/assignments/add">Add assignment</a>
+</div>
+
+<% if (message) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+
+<div class="stats">
+  <div><span class="stat-num"><%= stats.total %></span><span class="stat-label">Total</span></div>
+  <div><span class="stat-num"><%= stats.inProgress %></span><span class="stat-label">In progress</span></div>
+  <div class="<%= stats.overdue ? 'stat-alert' : '' %>"><span class="stat-num"><%= stats.overdue %></span><span class="stat-label">Overdue</span></div>
+  <div><span class="stat-num"><%= stats.completed %></span><span class="stat-label">Completed</span></div>
+</div>
+
+
+<form class="row g-2 mb-3" method="GET" action="/assignments">
+  <div class="col-sm-6 col-md-5">
+    <input type="search" class="form-control" name="q" value="<%= q %>" placeholder="Search by title or course" aria-label="Search assignments">
+  </div>
+  <div class="col-sm-4 col-md-3">
+    <select class="form-select" name="status" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <% statuses.forEach(function (s) { %>
+        <option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-auto d-flex gap-2">
+    <button class="btn btn-outline-ink" type="submit">Apply</button>
+    <% if (q || status) { %><a class="btn btn-link" href="/assignments">Clear</a><% } %>
+  </div>
+</form>
+
+<% if (items.length === 0) { %>
+  <div class="empty-state">
+    <% if (q || status) { %>
+      <h2 class="h4">No matches</h2>
+      <p class="text-muted">Nothing fits that search. Try a different word or clear the filter.</p>
+      <a class="btn btn-outline-ink" href="/assignments">Clear filter</a>
+    <% } else { %>
+      <h2 class="h4">No assignments yet</h2>
+      <p class="text-muted">Add your first assignment and it will show up here.</p>
+      <a class="btn btn-ink" href="/assignments/add">Add assignment</a>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="table-responsive directory">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Assignment</th>
+          <th>Course</th>
+          <th>Due</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach(function (a) { %>
+          <tr class="<%= a.done ? 'row-done' : (a.overdue ? 'row-overdue' : (a.soon ? 'row-soon' : '')) %>">
+            <td>
+              <div class="fw-semibold"><%= a.title %></div>
+              <% if (a.notes) { %>
+                <div class="text-muted small"><%= a.notes.length > 80 ? a.notes.slice(0, 80) + '…' : a.notes %></div>
+              <% } %>
+            </td>
+            <td><%= a.course %></td>
+            <td>
+              <div><%= a.dueLabel %></div>
+              <div class="small <%= a.overdue ? 'text-overdue' : 'text-muted' %>"><%= a.dueText %></div>
+            </td>
+            <td><span class="tag pri-<%= a.priority.toLowerCase() %>"><%= a.priority %></span></td>
+            <td>
+              <span class="tag <%= a.status === 'Completed' ? 'st-done' : (a.status === 'In Progress' ? 'st-progress' : 'st-new') %>"><%= a.status %></span>
+            </td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-ink" href="/assignments/<%= a._id %>/edit">Edit</a>
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                      data-bs-toggle="modal" data-bs-target="#deleteModal"
+                      data-id="<%= a._id %>" data-title="<%= a.title %>">Delete</button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<!-- Delete confirmation -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="deleteModalLabel">Delete this assignment?</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0"><strong id="deleteTitle"></strong> will be removed permanently. This can’t be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Keep it</button>
+        <form id="deleteForm" method="POST" action="#" class="m-0">
+          <button type="submit" class="btn btn-danger">Delete assignment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

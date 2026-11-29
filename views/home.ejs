@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<section class="row align-items-center g-5 mb-5">
+    <div class="col-lg-6">
+        <h1>Know what's due before its due.</h1>
+        <p>AssTrack keeps every assignment, course, project, and deadline in one place, with the soonest at the
+            top and the late ones flagged</p>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+          <a class="btn btn-ink btn-lg" href="/assignments">View assignments</a>
+          <a class="btn btn-link" href="/assignments/add">Add an assignment</a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="upnext">
+          <h2 class="h5 mb-3">Up next</h2>
+          <% if (upcoming.length === 0) { %>
+            <p class="text-muted mb-3">Nothing on the list yet. Add your first assignment to see it here.</p>
+            <a class="btn btn-outline-ink btn-sm" href="/assignments/add">Add assignment</a>
+          <% } else { %>
+            <ul class="upnext-list">
+              <% upcoming.forEach(function (a) { %>
+                <li class="<%= a.overdue ? 'is-overdue' : (a.soon ? 'is-soon' : '') %>">
+                  <div>
+                    <div class="fw-semibold"><%= a.title %></div>
+                    <div class="text-muted small"><%= a.course %></div>
+                  </div>
+                  <div class="text-end small">
+                    <div class="fw-semibold"><%= a.dueText %></div>
+                    <div class="text-muted"><%= a.dueLabel %></div>
+                  </div>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

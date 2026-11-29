@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
+var mongoose = require('mongoose');
 
-const assignmentSchema = new mongoose.Schema({
+var assignmentSchema = new mongoose.Schema({
   title:   { type: String, required: true },
   course:  { type: String, required: true },
   dueDate: { type: Date, required: true },

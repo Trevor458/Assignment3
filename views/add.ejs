@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1>Add assignment</h1>
+  <p class="text-muted mb-0">Enter the deadline and AssTrack will keep track of what’s coming up.</p>
+</div>
+
+<%- include('partials/form', { action: '/assignments', submitLabel: 'Add assignment', values: values, errors: errors }) %>
+
+<%- include('partials/footer') %>

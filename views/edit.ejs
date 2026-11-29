@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1>Edit assignment</h1>
+  <p class="text-muted mb-0">Update the details or mark it as completed.</p>
+</div>
+
+<%- include('partials/form', { action: '/assignments/' + id + '?_method=PUT', submitLabel: 'Save changes', values: values, errors: errors }) %>
+
+<%- include('partials/footer') %>

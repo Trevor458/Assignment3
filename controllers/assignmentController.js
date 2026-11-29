@@ -5,14 +5,14 @@ var DAY_MS = 24 * 60 * 60 * 1000;
 var STATUSES = ['Not Started', 'In Progress', 'Completed'];
 
 // Short messages shown after a redirect (whitelisted so the URL can't inject text)
-const MESSAGES = {
+var MESSAGES = {
   created: 'Assignment added.',
   updated: 'Changes saved.',
   deleted: 'Assignment deleted.'
 };
 
 function todayStart() {
-  const iso = new Date().toLocaleDateString('en-CA', { timeZone: TIMEZONE }); // YYYY-MM-DD
+  var iso = new Date().toLocaleDateString('en-CA', { timeZone: TIMEZONE }); // YYYY-MM-DD
   return Date.parse(iso + 'T00:00:00Z');
 }
 
@@ -27,10 +27,10 @@ function dueText(daysLeft, done) {
 
 // Adds display fields to a plain assignment object
 function decorate(a, today) {
-  const due = new Date(a.dueDate);
-  const dueMidnight = Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate());
-  const daysLeft = Math.round((dueMidnight - today) / DAY_MS);
-  const done = a.status === 'Completed';
+  var due = new Date(a.dueDate);
+  var dueMidnight = Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate());
+  var daysLeft = Math.round((dueMidnight - today) / DAY_MS);
+  var done = a.status === 'Completed';
   return {
     ...a,
     done,
@@ -44,7 +44,7 @@ function decorate(a, today) {
 
 // Only accept the fields we expect from the form
 function pickFields(body) {
-  const t = (v) => (typeof v === 'string' ? v.trim() : '');
+  var t = (v) => (typeof v === 'string' ? v.trim() : '');
   return {
     title: t(body.title),
     course: t(body.course),
@@ -95,8 +95,8 @@ function handleError(err, res, next) {
 
 exports.home = async (req, res, next) => {
   try {
-    const today = todayStart();
-    const docs = await Assignment.find({ status: { $ne: 'Completed' } })
+    var today = todayStart();
+    var docs = await Assignment.find({ status: { $ne: 'Completed' } })
       .sort({ dueDate: 1 })
       .limit(4)
       .lean();
@@ -114,30 +114,30 @@ exports.home = async (req, res, next) => {
 
 exports.list = async (req, res, next) => {
   try {
-    const today = todayStart();
-    const q = String(req.query.q || '').trim();
-    const status = STATUSES.includes(req.query.status) ? req.query.status : '';
+    var today = todayStart();
+    var q = String(req.query.q || '').trim();
+    var status = STATUSES.includes(req.query.status) ? req.query.status : '';
 
     // Build the filter from the search box and status dropdown
-    const filter = {};
+    var filter = {};
     if (status) filter.status = status;
     if (q) {
-      const rx = new RegExp(escapeRegex(q), 'i');
+      var rx = new RegExp(escapeRegex(q), 'i');
       filter.$or = [{ title: rx }, { course: rx }];
     }
 
-    const [found, everything] = await Promise.all([
+    var [found, everything] = await Promise.all([
       Assignment.find(filter).lean(),
       Assignment.find({}, 'status dueDate').lean()
     ]);
 
     // Unfinished work first, then by soonest due date
-    const items = found
+    var items = found
       .map((a) => decorate(a, today))
       .sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.dueDate) - new Date(b.dueDate));
 
-    const all = everything.map((a) => decorate(a, today));
-    const stats = {
+    var all = everything.map((a) => decorate(a, today));
+    var stats = {
       total: all.length,
       inProgress: all.filter((a) => a.status === 'In Progress').length,
       overdue: all.filter((a) => a.overdue).length,
@@ -195,7 +195,7 @@ exports.create = async (req, res, next) => {
 // Show the form pre-filled with the existing assignment
 exports.editForm = async (req, res, next) => {
   try {
-    const doc = await Assignment.findById(req.params.id).lean();
+    var doc = await Assignment.findById(req.params.id).lean();
     if (!doc) return notFound(res);
     res.render('edit', {
       title: 'Edit assignment',
@@ -212,7 +212,7 @@ exports.editForm = async (req, res, next) => {
 // Save the changes
 exports.update = async (req, res, next) => {
   try {
-    const updated = await Assignment.findByIdAndUpdate(req.params.id, pickFields(req.body), {
+    var updated = await Assignment.findByIdAndUpdate(req.params.id, pickFields(req.body), {
       new: true,
       runValidators: true // apply schema rules on updates too
     });
@@ -237,7 +237,7 @@ exports.update = async (req, res, next) => {
 // The confirmation happens in the browser (Bootstrap modal) before this route is called
 exports.remove = async (req, res, next) => {
   try {
-    const deleted = await Assignment.findByIdAndDelete(req.params.id);
+    var deleted = await Assignment.findByIdAndDelete(req.params.id);
     if (!deleted) return notFound(res);
     res.redirect('/assignments?msg=deleted');
   } catch (err) {
