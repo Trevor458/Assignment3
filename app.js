@@ -15,6 +15,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'node_modules')));
 
 app.use((req, res, next) => {
   res.locals.title = 'AssTrack';
@@ -23,7 +24,7 @@ app.use((req, res, next) => {
 });
 
 
-app.get('/', home);
+app.get(['/', '/home'], home);
 app.use('/assignments', assignmentRoutes);
 
 

@@ -1,0 +1,309 @@
+/*   Palette:
+     #20D6CB bright teal  - accent: buttons, links, active nav, done state
+     #70A3A0 soft teal  - outlines on secondary buttons
+     #3E706D deep teal  - borders, table header
+     #2E3D3C dark slate  - panels (nav, cards, table, forms)
+     #2B3333 charcoal   - page background */
+
+
+:root{
+
+    /* Derived colors */
+    --text: #e8f3f2;
+    --text-muted: #9cc4c1;      /* lighter tint of the soft teal, passes contrast on dark */
+    --line: #3e706d;
+    --line-soft: #3a4e4c;
+    --accent-hover: #5be6dd;
+    --accent-wash: rgba(32, 214, 203, 0.12);
+
+    /* Status colors */
+    --overdue: #ff7b86;
+    --soon: #f2c14e;
+
+    /* Point Bootstrap's own variables at the palette */
+    --bs-body-bg: var(--base);
+    --bs-body-color: var(--text);
+    --bs-body-font-family: 'Source Sans 3', system-ui, sans-serif;
+    --bs-body-font-size: 1.0625rem;
+    --bs-emphasis-color: var(--text);
+    --bs-secondary-color: var(--text-muted);
+    --bs-border-color: var(--line);
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-hover);
+    --bs-link-color-rgb: 32, 214, 203;
+    --bs-link-hover-color-rgb: 91, 230, 221;
+}
+
+body {
+    background: #2B3333;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+h1, h2, h3, .h4, .h5, .brand {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Navbar */
+
+.site-nav {
+    background: #2E3D3C;
+
+
+}
+
+.brand {
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+.brand:hover, .brand:focus-visible {
+    color: #20D6CB;
+}
+
+.nav-link {
+    color: var(--text-muted);
+}
+
+.nav-link:hover, .nav-link:focus-visible {
+    color: var(--text);
+}
+
+.nav-link.active {
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 #20D6CB;
+}
+
+.navbar-toggler {
+    border-color: #3E706D;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ---------- Buttons ---------- */
+.btn-ink {
+    background: #20D6CB;
+    border-color: #20D6CB;
+    color: #2B3333;
+    font-weight: 600;
+}
+
+.btn-ink:hover, .btn-ink:focus-visible {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #2B3333;
+}
+
+.btn-outline-ink {
+    border-color: #70A3A0;
+    color: var(--text);
+    background: transparent;
+}
+
+.btn-outline-ink:hover, .btn-outline-ink:focus-visible {
+    border-color: #20D6CB;
+    color: #20D6CB;
+    background: var(--accent-wash);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--overdue); --bs-btn-border-color: var(--overdue); --bs-btn-color: #2B3333;
+  --bs-btn-hover-bg: #ff97a0; --bs-btn-hover-border-color: #ff97a0; --bs-btn-hover-color: #2B3333;
+  --bs-btn-active-bg: #ff97a0; --bs-btn-active-border-color: #ff97a0; --bs-btn-active-color: #2B3333;
+  font-weight: 600;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--overdue); --bs-btn-border-color: var(--overdue);
+  --bs-btn-hover-bg: var(--overdue); --bs-btn-hover-border-color: var(--overdue); --bs-btn-hover-color: #2B3333;
+  --bs-btn-active-bg: var(--overdue); --bs-btn-active-border-color: var(--overdue); --bs-btn-active-color: #2B3333;
+}
+
+.btn:focus-visible, .form-control:focus, .form-select:focus, .btn-close:focus-visible {
+  outline: 3px solid rgba(32, 214, 203, 0.45);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ---------- Page headings ---------- */
+.page-head {
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Summary strip ---------- */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+}
+
+.stats > div {
+    flex: 1 1 8rem;
+    padding: 0.9rem 1.2rem;
+    border-right: 1px solid var(--line);
+}
+
+.stats > div:last-child { border-right: 0; }
+.stat-num { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.8rem; line-height: 1.1; }
+.stat-label { color: var(--text-muted); font-size: 0.95rem; }
+.stat-alert .stat-num { color: var(--overdue); }
+
+/* ---------- Assignment directory table ---------- */
+.directory { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.directory .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--line-soft);
+}
+
+.directory thead th {
+    background: var(--deep);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.directory td, .directory th { padding: 0.85rem 1rem; }
+.directory tbody tr:hover td { background-color: rgba(32, 214, 203, 0.05); }
+.directory tbody tr td:first-child { box-shadow: inset 4px 0 0 transparent; }
+.row-overdue td:first-child { box-shadow: inset 4px 0 0 var(--overdue) !important; }
+.row-soon td:first-child { box-shadow: inset 4px 0 0 var(--soon) !important; }
+.row-done td:first-child { box-shadow: inset 4px 0 0 var(--accent) !important; }
+.row-done td:not(:last-child) { color: var(--text-muted); }
+.text-overdue { color: var(--overdue); font-weight: 600; }
+
+/* ---------- Priority and status tags ---------- */
+.tag {
+    display: inline-block;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.pri-high { background: rgba(255, 123, 134, 0.16); color: #ff9aa2; }
+.pri-medium { background: rgba(242, 193, 78, 0.16); color: var(--soon); }
+.pri-low { background: rgba(112, 163, 160, 0.2); color: #b6d7d4; }
+.st-new { background: rgba(112, 163, 160, 0.2); color: var(--text); }
+.st-progress { background: transparent; border-color: var(--accent); color: var(--accent); }
+.st-done { background: var(--accent); color: var(--base); }
+
+/* ---------- Home: up next panel ---------- */
+.upnext {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px; padding: 1.25rem;
+}
+
+.upnext-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.upnext-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0 0.75rem 0.9rem;
+    border-top: 1px solid var(--line-soft);
+    box-shadow: inset 4px 0 0 var(--line);
+}
+
+.upnext-list li:first-child { border-top: 0; }
+.upnext-list li.is-overdue { box-shadow: inset 4px 0 0 var(--overdue); }
+.upnext-list li.is-soon { box-shadow: inset 4px 0 0 var(--soon); }
+
+/* ---------- Forms ---------- */
+.form-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.5rem;
+    max-width: 46rem;
+}
+
+.form-label { font-weight: 600; }
+.form-control, .form-select {
+    background-color: var(--base);
+    border-color: var(--line);
+    color: var(--text);
+}
+.form-control::placeholder { color: var(--sage); opacity: 1; }
+.form-control:focus, .form-select:focus {
+    background-color: var(--base);
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+/* Light dropdown arrow so it shows on the dark background */
+.form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%239cc4c1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* ---------- Alerts (success / validation errors) ---------- */
+.alert-success {
+    --bs-alert-bg: var(--accent-wash);
+    --bs-alert-color: #8fede6;
+    --bs-alert-border-color: rgba(32, 214, 203, 0.4);
+}
+
+.alert-danger {
+    --bs-alert-bg: rgba(255, 123, 134, 0.12);
+    --bs-alert-color: #ffb3ba;
+    --bs-alert-border-color: rgba(255, 123, 134, 0.4);
+}
+
+/* ---------- Delete confirmation modal ---------- */
+.modal {
+  --bs-modal-bg: var(--panel);
+  --bs-modal-color: var(--text);
+  --bs-modal-border-color: var(--line);
+  --bs-modal-header-border-color: var(--line-soft);
+  --bs-modal-footer-border-color: var(--line-soft);
+}
+
+/* ---------- Empty / error states ---------- */
+.empty-state {
+    background: var(--panel);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    padding: 1.25rem 0;
+    font-size: 0.95rem;
+}
+
+
+
